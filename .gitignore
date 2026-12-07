@@ -1,0 +1,10 @@
+.env
+.env.*
+!.env.example
+target/
+.m2/
+data/
+uploads/
+.idea/
+.vscode/
+*.log

@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=https://render.com/schema/render.yaml.json
+databases:
+  - name: dearus-db
+    databaseName: dearus
+    user: dearus
+    plan: 0.1c-256mb
+    region: singapore
+    diskSizeGB: 5
+    postgresMajorVersion: "17"
+
+services:
+  - type: web
+    name: dearus-api
+    runtime: docker
+    plan: 0.5c-512mb
+    region: singapore
+    healthCheckPath: /actuator/health
+    disk:
+      name: dearus-uploads
+      mountPath: /app/data/uploads
+      sizeGB: 1
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: dearus-db
+          property: connectionString
+      - key: DB_USERNAME
+        fromDatabase:
+          name: dearus-db
+          property: user
+      - key: DB_PASSWORD
+        fromDatabase:
+          name: dearus-db
+          property: password
+      - key: FRONTEND_ORIGIN
+        sync: false
+      - key: FRONTEND_URL
+        sync: false
+      - key: SECURE_COOKIE
+        value: "true"
+      - key: UPLOAD_DIR
+        value: /app/data/uploads
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false

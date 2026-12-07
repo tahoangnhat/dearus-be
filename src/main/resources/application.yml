@@ -1,0 +1,57 @@
+server:
+  port: ${PORT:8080}
+  forward-headers-strategy: framework
+spring:
+  application:
+    name: dearus-api
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/dearus}
+    username: ${DB_USERNAME:dearus}
+    password: ${DB_PASSWORD:dearus}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+  flyway:
+    enabled: true
+  servlet:
+    multipart:
+      max-file-size: 15MB
+      max-request-size: 60MB
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      probes:
+        enabled: true
+app:
+  frontend-origin: ${FRONTEND_ORIGIN:http://localhost:5173}
+  frontend-url: ${FRONTEND_URL:http://localhost:5173}
+  storage:
+    location: ${UPLOAD_DIR:./data/uploads}
+    max-upload-bytes: ${MAX_UPLOAD_BYTES:15728640}
+    max-image-edge: ${MAX_IMAGE_EDGE:2000}
+    thumbnail-edge: ${THUMBNAIL_EDGE:480}
+  security:
+    session-cookie: DEARUS_SESSION
+    csrf-cookie: DEARUS_XSRF
+    csrf-header: X-DEARUS-XSRF
+    secure-cookie: ${SECURE_COOKIE:false}
+    session-hours: ${SESSION_HOURS:168}
+  bootstrap-admin:
+    email: ${ADMIN_EMAIL:}
+    password: ${ADMIN_PASSWORD:}
+  jobs:
+    fixed-delay-ms: ${JOB_DELAY_MS:60000}
+  payos:
+    client-id: ${PAYOS_CLIENT_ID:}
+    api-key: ${PAYOS_API_KEY:}
+    checksum-key: ${PAYOS_CHECKSUM_KEY:}
+    link-minutes: ${PAYOS_LINK_MINUTES:15}
