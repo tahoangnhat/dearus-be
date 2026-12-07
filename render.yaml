@@ -3,22 +3,17 @@ databases:
   - name: dearus-db
     databaseName: dearus
     user: dearus
-    plan: 0.1c-256mb
+    plan: free
     region: singapore
-    diskSizeGB: 5
     postgresMajorVersion: "17"
 
 services:
   - type: web
     name: dearus-api
     runtime: docker
-    plan: 0.5c-512mb
+    plan: free
     region: singapore
     healthCheckPath: /actuator/health
-    disk:
-      name: dearus-uploads
-      mountPath: /app/data/uploads
-      sizeGB: 1
     envVars:
       - key: DATABASE_URL
         fromDatabase:
