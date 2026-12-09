@@ -44,7 +44,7 @@ public final class ApiDtos {
                                 boolean visible, int displayOrder, boolean owned, boolean applied, Instant acquiredAt) { }
     public record StoreItemRequest(@NotBlank @Pattern(regexp = "[a-z0-9]+(?:-[a-z0-9]+)*") @Size(max = 80) String slug,
                                    @NotBlank @Size(max = 100) String name, @NotNull StoreItemType type,
-                                   @Pattern(regexp = "^(|MEMORY_MAP)$") String featureKey,
+                                   @Pattern(regexp = "^(|MEMORY_MAP|PHOTO_FRAME)$") String featureKey,
                                    @Size(max = 2000) String description, @Size(max = 500) String assetUrl,
                                    @NotBlank @Pattern(regexp = "#[0-9A-Fa-f]{6}") String backgroundColor,
                                    @NotBlank @Pattern(regexp = "#[0-9A-Fa-f]{6}") String accentColor,

@@ -44,6 +44,8 @@ public class AdminStoreService {
     private void apply(StoreItem item, StoreItemRequest request) {
         if ("MEMORY_MAP".equals(request.featureKey()) && request.type() != StoreItemType.STICKER)
             throw ApiException.badRequest("invalid_feature_item", "Bản đồ kỉ niệm phải là một sticker.");
+        if ("PHOTO_FRAME".equals(request.featureKey()) && request.type() != StoreItemType.STICKER)
+            throw ApiException.badRequest("invalid_feature_item", "Khung ảnh phải được tạo dưới dạng vật phẩm trang trí.");
         if ("MEMORY_MAP".equals(request.featureKey()) && request.priceVnd() <= 0)
             throw ApiException.badRequest("paid_feature_required", "Sticker bản đồ cần có giá lớn hơn 0.");
         if ("MEMORY_MAP".equals(request.featureKey()) && (item.getId() == null

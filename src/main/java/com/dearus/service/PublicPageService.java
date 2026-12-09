@@ -22,14 +22,17 @@ public class PublicPageService {
     @Transactional(readOnly = true)
     public PublicWorkspace workspace(String token) {
         Couple c = find(token);
-        List<CoupleItem> appliedItems = coupleItems.findAllByCouple_IdOrderByAcquiredAtDesc(c.getId()).stream().filter(CoupleItem::isApplied).toList();
+        List<CoupleItem> ownedItems = coupleItems.findAllByCouple_IdOrderByAcquiredAtDesc(c.getId());
+        List<CoupleItem> appliedItems = ownedItems.stream().filter(CoupleItem::isApplied).toList();
+        List<CoupleItem> publicItems = ownedItems.stream()
+                .filter(item -> item.isApplied() || "PHOTO_FRAME".equals(item.getStoreItem().getFeatureKey())).toList();
         List<PhotoView> visiblePhotos = photos.findAllByCouple_IdOrderByCreatedAtDesc(c.getId()).stream()
                 .map(p -> new PhotoView(p.getId(), p.getOriginalName(), p.getWidth(), p.getHeight(), p.getByteSize(),
                         "/api/public/" + token + "/photos/" + p.getId() + "/content",
                         "/api/public/" + token + "/photos/" + p.getId() + "/content?thumbnail=true", p.getCreatedAt())).toList();
         return new PublicWorkspace(ApiMapper.couple(c), memories.list(c, null, null), visiblePhotos,
                 songs.findAllByCouple_IdOrderBySortOrderAscCreatedAtAsc(c.getId()).stream().map(ApiMapper::song).toList(),
-                appliedItems.stream().map(i -> ApiMapper.storeItem(i.getStoreItem(), i)).toList(),
+                publicItems.stream().map(i -> ApiMapper.storeItem(i.getStoreItem(), i)).toList(),
                 appliedItems.stream().anyMatch(i -> "MEMORY_MAP".equals(i.getStoreItem().getFeatureKey()))
                         && c.getMapLocationLabel() != null && c.getMapLatitude() != null && c.getMapLongitude() != null
                         ? new MapLocationView(c.getMapLocationLabel(), c.getMapLatitude(), c.getMapLongitude()) : null,
