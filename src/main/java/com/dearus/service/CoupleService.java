@@ -31,7 +31,13 @@ public class CoupleService {
                 memories.list(c, null, null), photos.list(c),
                 songs.findAllByCouple_IdOrderBySortOrderAscCreatedAtAsc(c.getId()).stream().map(ApiMapper::song).toList(),
                 coupleItems.findAllByCouple_IdOrderByAcquiredAtDesc(c.getId()).stream().map(i -> ApiMapper.storeItem(i.getStoreItem(), i)).toList(),
-                ApiMapper.disconnect(req), mapLocation(c));
+                ApiMapper.disconnect(req), mapLocation(c), c.getCanvasJson());
+    }
+
+    @Transactional
+    public void saveCanvas(CanvasUpdateRequest request, AppPrincipal p) {
+        Couple couple = current.activeCouple(p);
+        couple.setCanvasJson(request.canvasJson());
     }
 
     @Transactional

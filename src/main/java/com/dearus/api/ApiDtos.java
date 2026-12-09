@@ -21,8 +21,9 @@ public final class ApiDtos {
     public record MapLocationRequest(@NotBlank @Size(max = 160) String label,
                                      @NotNull @DecimalMin("-85.0") @DecimalMax("85.0") Double latitude,
                                      @NotNull @DecimalMin("-180.0") @DecimalMax("180.0") Double longitude) { }
-    public record Workspace(CoupleView couple, UserView me, UserView partner, List<MemoryView> memories, List<PhotoView> photos, List<SongView> songs, List<StoreItemView> items, DisconnectView disconnectRequest, MapLocationView mapLocation) { }
-    public record PublicWorkspace(CoupleView couple, List<MemoryView> memories, List<PhotoView> photos, List<SongView> songs, List<StoreItemView> items, MapLocationView mapLocation) { }
+    public record Workspace(CoupleView couple, UserView me, UserView partner, List<MemoryView> memories, List<PhotoView> photos, List<SongView> songs, List<StoreItemView> items, DisconnectView disconnectRequest, MapLocationView mapLocation, String canvasJson) { }
+    public record PublicWorkspace(CoupleView couple, List<MemoryView> memories, List<PhotoView> photos, List<SongView> songs, List<StoreItemView> items, MapLocationView mapLocation, String canvasJson) { }
+    public record CanvasUpdateRequest(@NotBlank @Size(max = 1000000) String canvasJson) { }
     public record CoupleUpdate(@NotBlank @Size(max = 100) String displayName, LocalDate relationshipStartDate) { }
     public record PublicToggle(boolean enabled) { }
     public record PublicLink(boolean enabled, String token, String url) { }

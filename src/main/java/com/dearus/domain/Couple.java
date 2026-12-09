@@ -32,6 +32,8 @@ public class Couple {
     private Double mapLatitude;
     @Column(name = "map_longitude")
     private Double mapLongitude;
+    @Column(name = "canvas_json", columnDefinition = "text")
+    private String canvasJson;
     @Column(name = "created_at", nullable = false, updatable = false)
     private Instant createdAt = Instant.now();
     @Column(name = "archived_at")

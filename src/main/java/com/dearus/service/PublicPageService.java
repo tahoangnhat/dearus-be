@@ -32,7 +32,8 @@ public class PublicPageService {
                 appliedItems.stream().map(i -> ApiMapper.storeItem(i.getStoreItem(), i)).toList(),
                 appliedItems.stream().anyMatch(i -> "MEMORY_MAP".equals(i.getStoreItem().getFeatureKey()))
                         && c.getMapLocationLabel() != null && c.getMapLatitude() != null && c.getMapLongitude() != null
-                        ? new MapLocationView(c.getMapLocationLabel(), c.getMapLatitude(), c.getMapLongitude()) : null);
+                        ? new MapLocationView(c.getMapLocationLabel(), c.getMapLatitude(), c.getMapLongitude()) : null,
+                c.getCanvasJson());
     }
     @Transactional(readOnly = true)
     public Resource photo(String token, UUID id, boolean thumbnail) { Couple c = find(token); return photoService.content(id, c.getId(), thumbnail); }

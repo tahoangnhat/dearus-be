@@ -26,6 +26,9 @@ public class CoupleController {
     private final DisconnectService disconnects;
 
     @GetMapping("/workspace") public Workspace workspace(@AuthenticationPrincipal AppPrincipal p) { return couples.workspace(p); }
+    @PutMapping("/canvas") public ResponseEntity<Void> saveCanvas(@Valid @RequestBody CanvasUpdateRequest body, @AuthenticationPrincipal AppPrincipal p) {
+        couples.saveCanvas(body, p); return ResponseEntity.noContent().build();
+    }
     @PutMapping public CoupleView update(@Valid @RequestBody CoupleUpdate body, @AuthenticationPrincipal AppPrincipal p) { return couples.update(body, p); }
     @PutMapping("/map-location") public MapLocationView saveMapLocation(@Valid @RequestBody MapLocationRequest body, @AuthenticationPrincipal AppPrincipal p) { return couples.saveMapLocation(body, p); }
     @DeleteMapping("/map-location") public ResponseEntity<Void> clearMapLocation(@AuthenticationPrincipal AppPrincipal p) { couples.clearMapLocation(p); return ResponseEntity.noContent().build(); }
