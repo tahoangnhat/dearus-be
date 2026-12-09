@@ -26,8 +26,8 @@ public final class ApiDtos {
     public record CoupleUpdate(@NotBlank @Size(max = 100) String displayName, LocalDate relationshipStartDate) { }
     public record PublicToggle(boolean enabled) { }
     public record PublicLink(boolean enabled, String token, String url) { }
-    public record MemoryRequest(@NotBlank @Size(max = 120) String title, @NotNull LocalDate happenedOn, @Size(max = 4000) String body, @Size(max = 160) String location, @NotBlank @Size(max = 24) String category, List<@Size(max = 32) String> tags, List<UUID> photoIds, @Size(max = 500) String songUrl) { }
-    public record MemoryView(UUID id, String title, LocalDate happenedOn, String body, String location, String category, List<String> tags, List<UUID> photoIds, String songUrl, String createdByName, Instant createdAt, Instant updatedAt) { }
+    public record MemoryRequest(@NotBlank @Size(max = 120) String title, @NotNull LocalDate happenedOn, @Size(max = 4000) String body, @Size(max = 160) String location, @NotBlank @Size(max = 24) String category, List<@Size(max = 32) String> tags, List<UUID> photoIds, @Size(max = 500) String songUrl, @Size(max = 12000) String layoutJson) { }
+    public record MemoryView(UUID id, String title, LocalDate happenedOn, String body, String location, String category, List<String> tags, List<UUID> photoIds, String songUrl, String layoutJson, String createdByName, Instant createdAt, Instant updatedAt) { }
     public record PhotoView(UUID id, String originalName, int width, int height, long byteSize, String contentUrl, String thumbnailUrl, Instant createdAt) { }
     public record SongRequest(@NotBlank @Size(max = 120) String title, @Size(max = 120) String artist, @NotBlank @Size(max = 500) String url) { }
     public record SongView(UUID id, String title, String artist, String url, int sortOrder, Instant createdAt) { }

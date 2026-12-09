@@ -40,6 +40,8 @@ public class Memory {
     private List<UUID> photoIds = new ArrayList<>();
     @Column(name = "song_url", length = 500)
     private String songUrl;
+    @Column(name = "layout_json", columnDefinition = "text")
+    private String layoutJson;
     @ManyToOne(fetch = FetchType.LAZY, optional = false) @JoinColumn(name = "created_by_id", nullable = false)
     private UserAccount createdBy;
     @Column(name = "created_at", nullable = false, updatable = false)

@@ -52,7 +52,7 @@ public class MemoryService {
     private void apply(Memory memory, MemoryRequest request) {
         memory.setTitle(request.title().trim()); memory.setHappenedOn(request.happenedOn());
         memory.setBody(request.body()); memory.setLocation(request.location()); memory.setCategory(request.category());
-        memory.setSongUrl(request.songUrl());
+        memory.setSongUrl(request.songUrl()); memory.setLayoutJson(request.layoutJson());
         memory.setTags(request.tags() == null ? new ArrayList<>() : request.tags().stream().filter(Objects::nonNull)
                 .map(String::trim).filter(s -> !s.isBlank()).distinct().limit(10).toList());
         memory.setPhotoIds(request.photoIds() == null ? new ArrayList<>() : request.photoIds().stream().distinct().limit(50).toList());
