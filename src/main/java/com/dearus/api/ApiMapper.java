@@ -13,7 +13,8 @@ public final class ApiMapper {
     }
     public static MemoryView memory(Memory m) {
         return new MemoryView(m.getId(), m.getTitle(), m.getHappenedOn(), m.getBody(), m.getLocation(), m.getCategory(),
-                m.getTags(), m.getPhotoIds(), m.getSongUrl(), m.getCreatedBy().getDisplayName(), m.getCreatedAt(), m.getUpdatedAt());
+                new java.util.ArrayList<>(m.getTags()), new java.util.ArrayList<>(m.getPhotoIds()), m.getSongUrl(),
+                m.getCreatedBy().getDisplayName(), m.getCreatedAt(), m.getUpdatedAt());
     }
     public static PhotoView photo(Photo p) {
         return new PhotoView(p.getId(), p.getOriginalName(), p.getWidth(), p.getHeight(), p.getByteSize(),
