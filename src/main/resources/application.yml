@@ -35,7 +35,10 @@ app:
   frontend-origin: ${FRONTEND_ORIGIN:http://localhost:5173}
   frontend-url: ${FRONTEND_URL:http://localhost:5173}
   storage:
+    provider: ${STORAGE_PROVIDER:local}
     location: ${UPLOAD_DIR:./data/uploads}
+    bucket: ${GCS_BUCKET:}
+    credentials-base64: ${GCS_CREDENTIALS_JSON_BASE64:}
     max-upload-bytes: ${MAX_UPLOAD_BYTES:15728640}
     max-image-edge: ${MAX_IMAGE_EDGE:2000}
     thumbnail-edge: ${THUMBNAIL_EDGE:480}

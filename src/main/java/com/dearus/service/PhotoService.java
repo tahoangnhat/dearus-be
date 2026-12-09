@@ -6,12 +6,10 @@ import com.dearus.domain.Photo;
 import com.dearus.domain.UserAccount;
 import com.dearus.repository.PhotoRepository;
 import lombok.RequiredArgsConstructor;
-import org.springframework.core.io.FileSystemResource;
 import org.springframework.core.io.Resource;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.multipart.MultipartFile;
-import java.nio.file.Path;
 import java.util.List;
 import java.util.UUID;
 @Service @RequiredArgsConstructor
@@ -36,9 +34,7 @@ public class PhotoService {
     @Transactional(readOnly = true)
     public Resource content(UUID id, UUID coupleId, boolean thumbnail) {
         Photo photo = photos.findByIdAndCouple_Id(id, coupleId).orElseThrow(() -> ApiException.notFound("Ảnh không tồn tại."));
-        Path file = storage.resolve(thumbnail ? photo.getThumbnailKey() : photo.getStorageKey());
-        if (!file.toFile().isFile()) throw ApiException.notFound("Ảnh không tồn tại.");
-        return new FileSystemResource(file);
+        return storage.resource(thumbnail ? photo.getThumbnailKey() : photo.getStorageKey());
     }
     @Transactional
     public void delete(UUID id, Couple couple) {
