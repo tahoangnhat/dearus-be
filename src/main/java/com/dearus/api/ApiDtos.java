@@ -17,8 +17,12 @@ public final class ApiDtos {
     public record InviteAcceptResult(boolean recoveryRequired, UUID recoveryRequestId, CoupleView couple) { }
     public record PartnerView(UUID id, String displayName) { }
     public record CoupleView(UUID id, String displayName, LocalDate relationshipStartDate, boolean publicEnabled, PartnerView partnerA, PartnerView partnerB) { }
-    public record Workspace(CoupleView couple, UserView me, UserView partner, List<MemoryView> memories, List<PhotoView> photos, List<SongView> songs, List<StoreItemView> items, DisconnectView disconnectRequest) { }
-    public record PublicWorkspace(CoupleView couple, List<MemoryView> memories, List<PhotoView> photos, List<SongView> songs, List<StoreItemView> items) { }
+    public record MapLocationView(String label, double latitude, double longitude) { }
+    public record MapLocationRequest(@NotBlank @Size(max = 160) String label,
+                                     @NotNull @DecimalMin("-85.0") @DecimalMax("85.0") Double latitude,
+                                     @NotNull @DecimalMin("-180.0") @DecimalMax("180.0") Double longitude) { }
+    public record Workspace(CoupleView couple, UserView me, UserView partner, List<MemoryView> memories, List<PhotoView> photos, List<SongView> songs, List<StoreItemView> items, DisconnectView disconnectRequest, MapLocationView mapLocation) { }
+    public record PublicWorkspace(CoupleView couple, List<MemoryView> memories, List<PhotoView> photos, List<SongView> songs, List<StoreItemView> items, MapLocationView mapLocation) { }
     public record CoupleUpdate(@NotBlank @Size(max = 100) String displayName, LocalDate relationshipStartDate) { }
     public record PublicToggle(boolean enabled) { }
     public record PublicLink(boolean enabled, String token, String url) { }
@@ -34,11 +38,12 @@ public final class ApiDtos {
     public record RecoveryView(UUID id, String coupleName, Instant expiresAt, Boolean myChoice, Boolean partnerChoice) { }
     public record AdminUserView(UUID id, String email, String displayName, String role, boolean locked, UUID coupleId, Instant createdAt) { }
     public record LockRequest(@NotBlank @Size(max = 500) String reason) { }
-    public record StoreItemView(UUID id, String slug, String name, String type, String description, String assetUrl,
+    public record StoreItemView(UUID id, String slug, String name, String type, String featureKey, String description, String assetUrl,
                                 String backgroundColor, String accentColor, String fontFamily, long priceVnd,
                                 boolean visible, int displayOrder, boolean owned, boolean applied, Instant acquiredAt) { }
     public record StoreItemRequest(@NotBlank @Pattern(regexp = "[a-z0-9]+(?:-[a-z0-9]+)*") @Size(max = 80) String slug,
                                    @NotBlank @Size(max = 100) String name, @NotNull StoreItemType type,
+                                   @Pattern(regexp = "^(|MEMORY_MAP)$") String featureKey,
                                    @Size(max = 2000) String description, @Size(max = 500) String assetUrl,
                                    @NotBlank @Pattern(regexp = "#[0-9A-Fa-f]{6}") String backgroundColor,
                                    @NotBlank @Pattern(regexp = "#[0-9A-Fa-f]{6}") String accentColor,

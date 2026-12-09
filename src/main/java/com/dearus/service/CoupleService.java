@@ -31,7 +31,32 @@ public class CoupleService {
                 memories.list(c, null, null), photos.list(c),
                 songs.findAllByCouple_IdOrderBySortOrderAscCreatedAtAsc(c.getId()).stream().map(ApiMapper::song).toList(),
                 coupleItems.findAllByCouple_IdOrderByAcquiredAtDesc(c.getId()).stream().map(i -> ApiMapper.storeItem(i.getStoreItem(), i)).toList(),
-                ApiMapper.disconnect(req));
+                ApiMapper.disconnect(req), mapLocation(c));
+    }
+
+    @Transactional
+    public MapLocationView saveMapLocation(MapLocationRequest request, AppPrincipal p) {
+        Couple c = current.activeCouple(p);
+        boolean hasAppliedMap = coupleItems.findAllByCouple_IdOrderByAcquiredAtDesc(c.getId()).stream()
+                .anyMatch(owned -> owned.isApplied() && "MEMORY_MAP".equals(owned.getStoreItem().getFeatureKey()));
+        if (!hasAppliedMap) throw ApiException.forbidden("Hãy sở hữu và bật sticker Bản đồ kỉ niệm trước khi ghim địa điểm.");
+        c.setMapLocationLabel(request.label().trim());
+        c.setMapLatitude(request.latitude());
+        c.setMapLongitude(request.longitude());
+        return mapLocation(c);
+    }
+
+    @Transactional
+    public void clearMapLocation(AppPrincipal p) {
+        Couple c = current.activeCouple(p);
+        c.setMapLocationLabel(null);
+        c.setMapLatitude(null);
+        c.setMapLongitude(null);
+    }
+
+    private MapLocationView mapLocation(Couple c) {
+        if (c.getMapLocationLabel() == null || c.getMapLatitude() == null || c.getMapLongitude() == null) return null;
+        return new MapLocationView(c.getMapLocationLabel(), c.getMapLatitude(), c.getMapLongitude());
     }
     @Transactional
     public CoupleView update(CoupleUpdate update, AppPrincipal p) {

@@ -27,6 +27,8 @@ public class CoupleController {
 
     @GetMapping("/workspace") public Workspace workspace(@AuthenticationPrincipal AppPrincipal p) { return couples.workspace(p); }
     @PutMapping public CoupleView update(@Valid @RequestBody CoupleUpdate body, @AuthenticationPrincipal AppPrincipal p) { return couples.update(body, p); }
+    @PutMapping("/map-location") public MapLocationView saveMapLocation(@Valid @RequestBody MapLocationRequest body, @AuthenticationPrincipal AppPrincipal p) { return couples.saveMapLocation(body, p); }
+    @DeleteMapping("/map-location") public ResponseEntity<Void> clearMapLocation(@AuthenticationPrincipal AppPrincipal p) { couples.clearMapLocation(p); return ResponseEntity.noContent().build(); }
     @PutMapping("/public") public PublicLink toggle(@RequestBody PublicToggle body, @AuthenticationPrincipal AppPrincipal p) { return couples.togglePublic(body.enabled(), p); }
     @PostMapping("/public/rotate") public PublicLink rotate(@AuthenticationPrincipal AppPrincipal p) { return couples.rotatePublicLink(p); }
 

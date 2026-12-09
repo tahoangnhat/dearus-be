@@ -20,6 +20,8 @@ public class StoreItem {
     private String name;
     @Enumerated(EnumType.STRING) @Column(name = "item_type", nullable = false, length = 16)
     private StoreItemType type;
+    @Column(name = "feature_key", length = 40)
+    private String featureKey;
     @Column(columnDefinition = "text")
     private String description;
     @Column(name = "asset_url", length = 500)

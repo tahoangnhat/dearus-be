@@ -9,4 +9,6 @@ import java.util.UUID;
 public interface StoreItemRepository extends JpaRepository<StoreItem, UUID> {
     List<StoreItem> findAllByVisibleTrueOrderByDisplayOrderAscNameAsc();
     List<StoreItem> findAllByOrderByDisplayOrderAscNameAsc();
+    boolean existsByFeatureKey(String featureKey);
+    boolean existsByFeatureKeyAndIdNot(String featureKey, UUID id);
 }

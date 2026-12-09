@@ -22,14 +22,17 @@ public class PublicPageService {
     @Transactional(readOnly = true)
     public PublicWorkspace workspace(String token) {
         Couple c = find(token);
+        List<CoupleItem> appliedItems = coupleItems.findAllByCouple_IdOrderByAcquiredAtDesc(c.getId()).stream().filter(CoupleItem::isApplied).toList();
         List<PhotoView> visiblePhotos = photos.findAllByCouple_IdOrderByCreatedAtDesc(c.getId()).stream()
                 .map(p -> new PhotoView(p.getId(), p.getOriginalName(), p.getWidth(), p.getHeight(), p.getByteSize(),
                         "/api/public/" + token + "/photos/" + p.getId() + "/content",
                         "/api/public/" + token + "/photos/" + p.getId() + "/content?thumbnail=true", p.getCreatedAt())).toList();
         return new PublicWorkspace(ApiMapper.couple(c), memories.list(c, null, null), visiblePhotos,
                 songs.findAllByCouple_IdOrderBySortOrderAscCreatedAtAsc(c.getId()).stream().map(ApiMapper::song).toList(),
-                coupleItems.findAllByCouple_IdOrderByAcquiredAtDesc(c.getId()).stream().filter(CoupleItem::isApplied)
-                        .map(i -> ApiMapper.storeItem(i.getStoreItem(), i)).toList());
+                appliedItems.stream().map(i -> ApiMapper.storeItem(i.getStoreItem(), i)).toList(),
+                appliedItems.stream().anyMatch(i -> "MEMORY_MAP".equals(i.getStoreItem().getFeatureKey()))
+                        && c.getMapLocationLabel() != null && c.getMapLatitude() != null && c.getMapLongitude() != null
+                        ? new MapLocationView(c.getMapLocationLabel(), c.getMapLatitude(), c.getMapLongitude()) : null);
     }
     @Transactional(readOnly = true)
     public Resource photo(String token, UUID id, boolean thumbnail) { Couple c = find(token); return photoService.content(id, c.getId(), thumbnail); }

@@ -26,6 +26,12 @@ public class Couple {
     private boolean publicEnabled;
     @Column(name = "public_token_hash", unique = true, length = 64)
     private String publicTokenHash;
+    @Column(name = "map_location_label", length = 160)
+    private String mapLocationLabel;
+    @Column(name = "map_latitude")
+    private Double mapLatitude;
+    @Column(name = "map_longitude")
+    private Double mapLongitude;
     @Column(name = "created_at", nullable = false, updatable = false)
     private Instant createdAt = Instant.now();
     @Column(name = "archived_at")

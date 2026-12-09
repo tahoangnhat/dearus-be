@@ -31,8 +31,8 @@ public final class ApiMapper {
                 a ? r.getPartnerARestore() : r.getPartnerBRestore(), a ? r.getPartnerBRestore() : r.getPartnerARestore());
     }
     public static StoreItemView storeItem(StoreItem item, CoupleItem owned) {
-        return new StoreItemView(item.getId(), item.getSlug(), item.getName(), item.getType().name(), item.getDescription(),
-                item.getAssetUrl(), item.getBackgroundColor(), item.getAccentColor(), item.getFontFamily(), item.getPriceVnd(),
+        return new StoreItemView(item.getId(), item.getSlug(), item.getName(), item.getType().name(), item.getFeatureKey(),
+                item.getDescription(), item.getAssetUrl(), item.getBackgroundColor(), item.getAccentColor(), item.getFontFamily(), item.getPriceVnd(),
                 item.isVisible(), item.getDisplayOrder(), owned != null, owned != null && owned.isApplied(),
                 owned == null ? null : owned.getAcquiredAt());
     }
